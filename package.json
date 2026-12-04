@@ -1,0 +1,40 @@
+{
+  "name": "sqs-safe-redrive",
+  "version": "1.0.0",
+  "description": "Clean-room SQS dead-letter-queue redrive with per-call deadlines, per-message budget checks, dry-run visibility restoration and a fault-injection proof harness.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mateo Cafferata",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "sqs-safe-redrive": "./src/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/redrive.mjs",
+    "./client": "./src/sqs-client.mjs",
+    "./sigv4": "./src/sigv4.mjs",
+    "./mock": "./src/mock-sqs-server.mjs",
+    "./bench": "./src/bench.mjs"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "FAILURE_MODES.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/redrive.test.mjs",
+    "fault-bench": "node src/cli.mjs bench --messages 5000 --seed 1 --out artifacts/fault-bench.json",
+    "mutation-test": "node tests/mutation-test.mjs"
+  },
+  "keywords": [
+    "sqs",
+    "dead-letter-queue",
+    "redrive",
+    "fault-injection",
+    "at-least-once",
+    "zero-dependencies"
+  ]
+}
